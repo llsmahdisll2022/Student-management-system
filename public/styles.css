@@ -1,0 +1,481 @@
+/* متغیرهای تم تاریک */
+:root {
+    --dark-bg: #121212;
+    --dark-surface: #1e1e1e;
+    --dark-surface-light: #2d2d2d;
+    --dark-text: #e0e0e0;
+    --dark-text-secondary: #a0a0a0;
+    --dark-primary: #bb86fc;
+    --dark-primary-dark: #9a67ea;
+    --dark-secondary: #03dac6;
+    --dark-error: #cf6679;
+    --dark-border: #333333;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+
+/* تم روشن (پیش‌فرض) */
+:root[data-theme="light"] {
+    --dark-bg: #f5f5f5;
+    --dark-surface: #ffffff;
+    --dark-surface-light: #f0f0f0;
+    --dark-text: #333333;
+    --dark-text-secondary: #666666;
+    --dark-primary: #6200ee;
+    --dark-primary-dark: #3700b3;
+    --dark-secondary: #03dac6;
+    --dark-error: #b00020;
+    --dark-border: #e0e0e0;
+}
+
+/* ریست استایل‌ها */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Vazirmatn', Arial, sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--dark-text);
+    direction: rtl;
+    line-height: 1.6;
+}
+
+/* کانتینر اصلی */
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* هدر */
+.header {
+    background-color: var(--dark-surface);
+    padding: 1rem 2rem;
+    border-bottom: 1px solid var(--dark-border);
+    box-shadow: var(--shadow);
+    z-index: 100;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.header h1 {
+    font-size: 1.5rem;
+    color: var(--dark-primary);
+}
+
+.header h1 i {
+    margin-left: 0.5rem;
+}
+
+/* منوی ناوبری */
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.nav-btn {
+    background: transparent;
+    border: none;
+    padding: 1rem;
+    color: var(--dark-text);
+    text-align: right;
+    cursor: pointer;
+    border-radius: 0.5rem;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1rem;
+}
+
+.nav-btn:hover {
+    background-color: var(--dark-surface-light);
+}
+
+.nav-btn.active {
+    background-color: var(--dark-primary);
+    color: white;
+}
+
+.nav-btn i {
+    margin-left: 0.5rem;
+}
+
+/* محتوای اصلی */
+.main-content {
+    display: flex;
+    flex: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* نوار کناری */
+.sidebar {
+    width: 250px;
+    background-color: var(--dark-surface);
+    padding: 1rem;
+    border-left: 1px solid var(--dark-border);
+    height: calc(100vh - 70px);
+    position: sticky;
+    top: 70px;
+}
+
+/* بخش محتوا */
+.content-section {
+    flex: 1;
+    padding: 2rem;
+    display: none;
+}
+
+.content-section.active {
+    display: block;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--dark-border);
+}
+
+.section-header h2 {
+    font-size: 1.5rem;
+    color: var(--dark-primary);
+}
+
+.section-header h2 i {
+    margin-left: 0.5rem;
+}
+
+/* دکمه‌ها */
+.btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-primary {
+    background-color: var(--dark-primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--dark-primary-dark);
+}
+
+.btn-secondary {
+    background-color: var(--dark-surface-light);
+    color: var(--dark-text);
+}
+
+.btn-secondary:hover {
+    background-color: #444;
+}
+
+.btn-danger {
+    background-color: var(--dark-error);
+    color: white;
+}
+
+.btn-danger:hover {
+    opacity: 0.9;
+}
+
+/* جستجو */
+.search-box {
+    position: relative;
+    margin-bottom: 2rem;
+    max-width: 400px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 0.75rem 3rem 0.75rem 1rem;
+    border: 1px solid var(--dark-border);
+    border-radius: 0.5rem;
+    background-color: var(--dark-surface);
+    color: var(--dark-text);
+    font-size: 1rem;
+}
+
+.search-box i {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--dark-text-secondary);
+}
+
+/* گرید محتوا */
+.content-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+/* کارت‌ها */
+.card {
+    background-color: var(--dark-surface);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--dark-border);
+    transition: var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--dark-border);
+}
+
+.card-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--dark-primary);
+}
+
+.card-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.card-content {
+    margin-bottom: 1rem;
+}
+
+.card-info {
+    margin-bottom: 0.5rem;
+    color: var(--dark-text-secondary);
+}
+
+.card-info strong {
+    color: var(--dark-text);
+}
+
+/* فرم‌ها */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--dark-text);
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--dark-border);
+    border-radius: 0.5rem;
+    background-color: var(--dark-surface);
+    color: var(--dark-text);
+    font-size: 1rem;
+}
+
+.form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+.checkbox-label input {
+    width: auto;
+}
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-start;
+    margin-top: 2rem;
+}
+
+/* مدال */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background-color: var(--dark-surface);
+    margin: 2rem;
+    padding: 2rem;
+    border-radius: 0.75rem;
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    border: 1px solid var(--dark-border);
+}
+
+.modal-content h3 {
+    margin-bottom: 1.5rem;
+    color: var(--dark-primary);
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--dark-border);
+}
+
+.close {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--dark-text-secondary);
+}
+
+.close:hover {
+    color: var(--dark-error);
+}
+
+/* وضعیت وظایف */
+.task-status {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.task-status.completed {
+    background-color: rgba(3, 218, 198, 0.2);
+    color: var(--dark-secondary);
+}
+
+.task-status.pending {
+    background-color: rgba(187, 134, 252, 0.2);
+    color: var(--dark-primary);
+}
+
+/* لودینگ */
+.loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    color: var(--dark-text-secondary);
+}
+
+/* پاسخ‌دهی */
+@media (max-width: 768px) {
+    .main-content {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+        border-left: none;
+        border-bottom: 1px solid var(--dark-border);
+    }
+    
+    .nav-menu {
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 1rem 0;
+    }
+    
+    .nav-btn {
+        padding: 0.75rem;
+        font-size: 0.9rem;
+    }
+    
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .header-content {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+}
+
+/* افکت‌های انیمیشن */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* اسکرول‌بار سفارشی */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--dark-surface);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--dark-surface-light);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}

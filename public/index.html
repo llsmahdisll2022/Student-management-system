@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سیستم مدیریت دانشجویان</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-graduation-cap"></i> سیستم مدیریت دانشجویان</h1>
+                <div class="theme-toggle">
+                    <button id="themeToggle" class="btn btn-secondary">
+                        <i class="fas fa-moon"></i> تم تاریک
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <nav class="nav-menu">
+                    <button class="nav-btn active" data-section="students">
+                        <i class="fas fa-users"></i> دانشجویان
+                    </button>
+                    <button class="nav-btn" data-section="notes">
+                        <i class="fas fa-sticky-note"></i> یادداشت‌ها
+                    </button>
+                    <button class="nav-btn" data-section="tasks">
+                        <i class="fas fa-tasks"></i> وظایف
+                    </button>
+                </nav>
+            </aside>
+
+            <!-- Main Sections -->
+            <section id="students-section" class="content-section active">
+                <div class="section-header">
+                    <h2><i class="fas fa-users"></i> مدیریت دانشجویان</h2>
+                    <button class="btn btn-primary" id="addStudentBtn">
+                        <i class="fas fa-plus"></i> افزودن دانشجو
+                    </button>
+                </div>
+
+                <div class="search-box">
+                    <input type="text" id="studentSearch" placeholder="جستجوی دانشجو...">
+                    <i class="fas fa-search"></i>
+                </div>
+
+                <div class="content-grid" id="studentsGrid">
+                    <!-- Students will be loaded here dynamically -->
+                </div>
+            </section>
+
+            <section id="notes-section" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-sticky-note"></i> مدیریت یادداشت‌ها</h2>
+                    <button class="btn btn-primary" id="addNoteBtn">
+                        <i class="fas fa-plus"></i> افزودن یادداشت
+                    </button>
+                </div>
+
+                <div class="search-box">
+                    <input type="text" id="noteSearch" placeholder="جستجوی یادداشت...">
+                    <i class="fas fa-search"></i>
+                </div>
+
+                <div class="content-grid" id="notesGrid">
+                    <!-- Notes will be loaded here dynamically -->
+                </div>
+            </section>
+
+            <section id="tasks-section" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-tasks"></i> مدیریت وظایف</h2>
+                    <button class="btn btn-primary" id="addTaskBtn">
+                        <i class="fas fa-plus"></i> افزودن وظیفه
+                    </button>
+                </div>
+
+                <div class="search-box">
+                    <input type="text" id="taskSearch" placeholder="جستجوی وظیفه...">
+                    <i class="fas fa-search"></i>
+                </div>
+
+                <div class="content-grid" id="tasksGrid">
+                    <!-- Tasks will be loaded here dynamically -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for adding/editing -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3 id="modalTitle">افزودن دانشجو جدید</h3>
+            <form id="modalForm">
+                <div class="form-group">
+                    <label for="name">نام:</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentId">شماره دانشجویی:</label>
+                    <input type="text" id="studentId" name="studentId" required>
+                </div>
+                <div class="form-group">
+                    <label for="major">رشته:</label>
+                    <input type="text" id="major" name="major" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">ایمیل:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">ذخیره</button>
+                    <button type="button" class="btn btn-secondary cancel">لغو</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Note Modal -->
+    <div id="noteModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3 id="noteModalTitle">افزودن یادداشت جدید</h3>
+            <form id="noteForm">
+                <div class="form-group">
+                    <label for="noteTitle">عنوان:</label>
+                    <input type="text" id="noteTitle" name="title" required>
+                </div>
+                <div class="form-group">
+                    <label for="noteContent">محتوا:</label>
+                    <textarea id="noteContent" name="content" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="noteStudent">دانشجو:</label>
+                    <select id="noteStudent" name="student" required>
+                        <option value="">انتخاب دانشجو...</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">ذخیره</button>
+                    <button type="button" class="btn btn-secondary cancel">لغو</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Task Modal -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3 id="taskModalTitle">افزودن وظیفه جدید</h3>
+            <form id="taskForm">
+                <div class="form-group">
+                    <label for="taskTitle">عنوان:</label>
+                    <input type="text" id="taskTitle" name="title" required>
+                </div>
+                <div class="form-group">
+                    <label for="taskDescription">توضیحات:</label>
+                    <textarea id="taskDescription" name="description" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="taskStudent">دانشجو:</label>
+                    <select id="taskStudent" name="student" required>
+                        <option value="">انتخاب دانشجو...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="taskCompleted" name="completed">
+                        انجام‌شده
+                    </label>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">ذخیره</button>
+                    <button type="button" class="btn btn-secondary cancel">لغو</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
